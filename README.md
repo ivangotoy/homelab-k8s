@@ -11,17 +11,17 @@ NFS storage, Trivy security scanning, and automated node reboots via kured.
 
 ## Cluster
 
-| Node | Role | IP | CPU | RAM | Storage |
-|---|---|---|---|---|---|
-| kube-controller | Control plane | 192.168.1.10 | Intel N100 | 16GB | 236GB NVMe (btrfs) |
-| node-01 | Worker | 192.168.1.9 | Intel N100 | 16GB | 236GB NVMe (btrfs) |
-| node-02 | Worker | 192.168.1.11 | Intel N100 | 16GB | 236GB NVMe (btrfs) |
-| node-03 | Worker | 192.168.1.12 | Intel N100 | 16GB | 236GB NVMe (btrfs) |
+| Node | Role | CPU | RAM | Storage |
+|---|---|---|---|---|
+| kube-controller | Control plane | Intel N100 | 16GB | 236GB NVMe (btrfs) |
+| node-01 | Worker | Intel N100 | 16GB | 236GB NVMe (btrfs) |
+| node-02 | Worker | Intel N100 | 16GB | 236GB NVMe (btrfs) |
+| node-03 | Worker | Intel N100 | 16GB | 236GB NVMe (btrfs) |
 
 - **OS:** CachyOS (Arch-based)
-- **Kernel:** 6.19.9-1-cachyos-server-lto
-- **Kubernetes:** v1.35.2
-- **Container runtime:** containerd 2.2.2
+- **Kernel:** CachyOS server kernel (LTO)
+- **Kubernetes:** 1.35.x
+- **Container runtime:** containerd 2.2.x
 
 ---
 
