@@ -81,8 +81,9 @@ All charts are deployed and kept in sync by Argo CD (see [GitOps](#gitops)).
 ## GitOps
 
 Argo CD manages the platform with the app-of-apps pattern: one root Application
-points at the private `local-infra` Git repository, which holds one Application per component (Helm chart
-plus a plain-manifest "extras" app where a component needs its own config).
+points at the private `local-infra` Git repository, which holds the child Applications: one Helm
+chart per component, a separate CRD chart where upstream ships one, and plain-manifest apps for
+component config, network and admission policies and kubernetes-mcp-server.
 
 - Automated sync with self-heal: drift in the cluster is reverted to Git
 - Pruning is off: removing a manifest from Git never deletes a live resource on its own
