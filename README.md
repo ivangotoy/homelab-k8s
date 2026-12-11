@@ -3,6 +3,8 @@
 
 # homelab-k8s
 
+_Last updated: 2026-12-11_
+
 4-node bare-metal Kubernetes cluster running on Intel N100 mini-PCs with CachyOS.
 Production-grade tooling: Calico CNI, Linkerd service mesh, cert-manager, MetalLB,
 NFS storage, Trivy security scanning, and automated node reboots via kured.
