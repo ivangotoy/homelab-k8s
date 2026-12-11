@@ -76,7 +76,7 @@ All charts are deployed and kept in sync by Argo CD (see [GitOps](#gitops)).
 ## GitOps
 
 Argo CD manages the platform with the app-of-apps pattern: one root Application
-points at a Git repository that holds one Application per component (Helm chart
+points at the private `local-infra` Git repository, which holds one Application per component (Helm chart
 plus a plain-manifest "extras" app where a component needs its own config).
 
 - Automated sync with self-heal: drift in the cluster is reverted to Git
