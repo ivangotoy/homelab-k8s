@@ -95,7 +95,7 @@ plus a plain-manifest "extras" app where a component needs its own config).
 ### Networking
 - **CNI:** Calico v3.33.1 (via Tigera operator) — BGP-capable, NetworkPolicy enforcement
 - **Service mesh:** Linkerd edge-26.12.1 — mTLS, traffic policy
-- **Load balancer:** MetalLB v0.16.2 — bare-metal LB via L2/BGP
+- **Load balancer:** MetalLB v0.16.2 — bare-metal LB in L2 mode
 - **Ingress:** Envoy Gateway v1.10.0 (Gateway API)
 
 ### Storage
