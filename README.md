@@ -7,7 +7,8 @@ _Last updated: 2026-12-11_
 
 4-node bare-metal Kubernetes cluster running on Intel N100 mini-PCs with CachyOS.
 Production-grade tooling: Calico CNI, Linkerd service mesh, cert-manager, MetalLB,
-NFS storage, Trivy security scanning, and automated node reboots via kured.
+NFS storage, Trivy security scanning, rolling node updates via Ansible and kured
+for sentinel-driven node reboots.
 
 ---
 
@@ -108,7 +109,7 @@ plus a plain-manifest "extras" app where a component needs its own config).
 
 ### Operations
 - **kured** — watches the `/var/lib/kured/reboot-required` sentinel, drains and reboots nodes
-  one at a time automatically after kernel/package updates
+  one at a time when the sentinel appears on a node
 - **metrics-server** — resource metrics for HPA and `kubectl top`
 - **kubewall** — lightweight Kubernetes dashboard
 - **kubernetes-mcp-server** — Model Context Protocol server that gives AI agents
@@ -118,13 +119,14 @@ plus a plain-manifest "extras" app where a component needs its own config).
 
 ## Automated Node Reboots
 
-kured runs as a DaemonSet on all nodes. When a node requires a reboot
-(kernel update, package update), a sentinel file is created at
+kured runs as a DaemonSet on all nodes. When a node requires a reboot,
+a sentinel file is created at
 `/var/lib/kured/reboot-required`. kured detects this, cordons and drains the node,
 reboots it, and waits for it to rejoin before moving to the next node.
 
-Sentinel creation is handled by custom pacman hooks + needrestart integration
-on CachyOS nodes.
+The update playbook does not create this sentinel: it drains, upgrades and
+reboots the nodes itself, one at a time (see [Node Management](#node-management)).
+kured acts only on a sentinel placed on a node outside that playbook.
 
 ---
 
