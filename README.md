@@ -35,18 +35,36 @@ Persistent volumes are provisioned dynamically by `csi-driver-nfs`
 
 ## Helm Releases
 
+All charts are deployed and kept in sync by Argo CD (see [GitOps](#gitops)).
+
 | Release | Namespace | Chart | Chart version |
 |---|---|---|---|
+| argo-cd | argocd | argo-cd | 10.20.4 |
 | calico | tigera-operator | tigera-operator | v3.33.1 |
 | cert-manager | cert-manager | cert-manager | v1.21.3 |
 | csi-driver-nfs | kube-system | csi-driver-nfs | 4.13.6 |
+| external-secrets | external-secrets | external-secrets | 2.15.0 |
 | envoy-gateway | envoy-gateway-system | gateway-helm | v1.10.0 |
+| kubescape | kubescape | kubescape-operator | 1.42.0 |
 | kubewall | kubewall-system | kubewall | 0.0.23 |
 | kured | kured | kured | 6.1.0 |
 | linkerd-control-plane | linkerd | linkerd-control-plane | 2026.12.1 (edge-26.12.1) |
 | metallb | metallb-system | metallb | 0.16.2 |
 | metrics-server | kube-system | metrics-server | 3.14.0 |
 | trivy-operator | trivy-system | trivy-operator | 0.38.1 |
+| vault | vault | vault | 0.35.0 |
+
+---
+
+## GitOps
+
+Argo CD manages the platform with the app-of-apps pattern: one root Application
+points at a Git repository that holds one Application per component (Helm chart
+plus a plain-manifest "extras" app where a component needs its own config).
+
+- Automated sync with self-heal: drift in the cluster is reverted to Git
+- Pruning is off: removing a manifest from Git never deletes a live resource on its own
+- Secrets never live in Git: External Secrets Operator pulls them from Vault
 
 ---
 
@@ -64,6 +82,10 @@ Persistent volumes are provisioned dynamically by `csi-driver-nfs`
 ### Security
 - **cert-manager** v1.21.3 — automated TLS certificate lifecycle
 - **Trivy operator** — continuous vulnerability scanning of workloads
+- **Kubescape** — configuration and vulnerability scanning against security frameworks
+- **Vault** — secret store, 3 replicas with integrated Raft storage
+- **External Secrets Operator** — syncs Vault secrets into Kubernetes Secrets
+- **Calico network policies** and **admission policies** for Kubernetes CVE mitigations
 
 ### Operations
 - **kured** — watches `/var/run/reboot-required` sentinel, drains and reboots nodes
