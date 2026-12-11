@@ -88,7 +88,7 @@ on CachyOS nodes.
 ## Node Management
 
 Nodes are managed via Ansible — see
-[ansible-playbooks](https://github.com/ivangotoy/ansible-playbooks):
+[ansible-playbooks](https://git.digtvbg.com/ivangotoy/ansible-playbooks):
 
 - Rolling package upgrades via `paru` (serial, one node at a time)
 - Performance tuning: CPU governor, THP, network buffers, containerd config
