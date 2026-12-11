@@ -58,12 +58,12 @@ All charts are deployed and kept in sync by Argo CD (see [GitOps](#gitops)).
 
 | Release | Namespace | Chart | Chart version |
 |---|---|---|---|
-| argo-cd | argocd | argo-cd | 10.20.4 |
+| argocd | argocd | argo-cd | 10.20.4 |
 | calico | tigera-operator | tigera-operator | v3.33.1 |
 | cert-manager | cert-manager | cert-manager | v1.21.3 |
 | csi-driver-nfs | kube-system | csi-driver-nfs | 4.13.6 |
+| eg | envoy-gateway-system | gateway-helm | v1.10.0 |
 | external-secrets | external-secrets | external-secrets | 2.15.0 |
-| envoy-gateway | envoy-gateway-system | gateway-helm | v1.10.0 |
 | kubescape | kubescape | kubescape-operator | 1.42.0 |
 | kubewall | kubewall-system | kubewall | 0.0.23 |
 | kured | kured | kured | 6.1.0 |
