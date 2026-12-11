@@ -25,6 +25,23 @@ NFS storage, Trivy security scanning, and automated node reboots via kured.
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+  clients[LAN clients] --> lb[MetalLB L2 address]
+  lb --> gw[Envoy Gateway]
+  gw --> apps[Workloads, Linkerd mTLS mesh]
+  apps --> pvc[PVCs via csi-driver-nfs]
+  pvc --> nfs[(NFS share on OpenWrt router)]
+  git[(Git repository)] --> argo[Argo CD]
+  argo -->|sync, self-heal| k8s[Kubernetes API]
+  vault[(Vault)] --> eso[External Secrets Operator]
+  eso -->|Secrets| apps
+```
+
+---
+
 ## Storage
 
 NFS server hosted on OpenWrt router with a 10TB USB HDD.
