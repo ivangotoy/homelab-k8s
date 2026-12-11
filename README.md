@@ -109,6 +109,8 @@ plus a plain-manifest "extras" app where a component needs its own config).
   one at a time automatically after kernel/package updates
 - **metrics-server** — resource metrics for HPA and `kubectl top`
 - **kubewall** — lightweight Kubernetes dashboard
+- **kubernetes-mcp-server** — Model Context Protocol server that gives AI agents
+  access to the cluster API
 
 ---
 
