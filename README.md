@@ -90,6 +90,6 @@ on CachyOS nodes.
 Nodes are managed via Ansible — see
 [ansible-playbooks](https://git.digtvbg.com/ivangotoy/ansible-playbooks):
 
-- Rolling package upgrades via `paru` (serial, one node at a time)
-- Performance tuning: CPU governor, THP, network buffers, containerd config
-- Mirror refresh via `cachyos-rate-mirrors`
+- [`kubernetes-nodes-update-v2.yml`](https://git.digtvbg.com/ivangotoy/ansible-playbooks/src/branch/main/playbooks/kubernetes-nodes-update-v2.yml) — rolling package upgrades via `paru`, one node at a time: drain, upgrade, reboot when needed, uncordon
+- [`cluster-perf-tuning.yml`](https://git.digtvbg.com/ivangotoy/ansible-playbooks/src/branch/main/playbooks/cluster-perf-tuning.yml) — performance tuning: CPU governor, THP, network buffers, containerd config
+- [`refresh-mirrors.yml`](https://git.digtvbg.com/ivangotoy/ansible-playbooks/src/branch/main/playbooks/refresh-mirrors.yml) — mirror refresh via `cachyos-rate-mirrors`, then mirrors ranked by measured download speed
