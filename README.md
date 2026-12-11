@@ -20,55 +20,49 @@ NFS storage, Trivy security scanning, and automated node reboots via kured.
 
 - **OS:** CachyOS (Arch-based)
 - **Kernel:** CachyOS server kernel (LTO)
-- **Kubernetes:** 1.35.x
-- **Container runtime:** containerd 2.2.x
+- **Kubernetes:** 1.37.x
+- **Container runtime:** containerd 2.4.x
 
 ---
 
 ## Storage
 
 NFS server hosted on OpenWrt router with a 10TB USB HDD.
-Two storage provisioners running in parallel:
-
-- `csi-driver-nfs` — CSI-compliant NFS driver for dynamic PVC provisioning
-- `nfs-subdir-external-provisioner` — legacy subdir provisioner
+Persistent volumes are provisioned dynamically by `csi-driver-nfs`
+(CSI-compliant NFS driver, default StorageClass).
 
 ---
 
 ## Helm Releases
 
-| Release | Namespace | Chart | Version |
+| Release | Namespace | Chart | Chart version |
 |---|---|---|---|
-| calico | tigera-operator | tigera-operator | v3.31.4 |
-| cert-manager | cert-manager | cert-manager | v1.20.0 |
-| docker-registry | default / docker-registry | docker-registry | 3.0.0 |
-| envoy-gateway | envoy-gateway | envoy-gateway | 1.8.0 |
-| kubewall | kubewall-system | kubewall | 0.0.17 |
-| kured | kured | kured | 5.11.0 |
-| linkerd-control-plane | linkerd | linkerd-control-plane | edge-26.3.3 |
-| linkerd-viz | linkerd-viz | linkerd-viz | edge-26.3.3 |
-| metallb | metallb-system | metallb | 0.15.3 |
-| metrics-server | kube-system | metrics-server | 3.13.0 |
-| csi-driver-nfs | kube-system | csi-driver-nfs | 4.13.1 |
-| nfs-subdir | nfs-provisioner | nfs-subdir-external-provisioner | 4.0.18 |
-| trivy-operator | trivy-system | trivy-operator | 0.32.1 |
+| calico | tigera-operator | tigera-operator | v3.33.1 |
+| cert-manager | cert-manager | cert-manager | v1.21.3 |
+| csi-driver-nfs | kube-system | csi-driver-nfs | 4.13.6 |
+| envoy-gateway | envoy-gateway-system | gateway-helm | v1.10.0 |
+| kubewall | kubewall-system | kubewall | 0.0.23 |
+| kured | kured | kured | 6.1.0 |
+| linkerd-control-plane | linkerd | linkerd-control-plane | 2026.12.1 (edge-26.12.1) |
+| metallb | metallb-system | metallb | 0.16.2 |
+| metrics-server | kube-system | metrics-server | 3.14.0 |
+| trivy-operator | trivy-system | trivy-operator | 0.38.1 |
 
 ---
 
 ## Key Components
 
 ### Networking
-- **CNI:** Calico v3.31.4 (via Tigera operator) — BGP-capable, NetworkPolicy enforcement
-- **Service mesh:** Linkerd edge-26.3.3 — mTLS, traffic policy, observability
-- **Load balancer:** MetalLB v0.15.3 — bare-metal LB via L2/BGP
-- **Ingress:** ingress-nginx 1.15.1
+- **CNI:** Calico v3.33.1 (via Tigera operator) — BGP-capable, NetworkPolicy enforcement
+- **Service mesh:** Linkerd edge-26.12.1 — mTLS, traffic policy
+- **Load balancer:** MetalLB v0.16.2 — bare-metal LB via L2/BGP
+- **Ingress:** Envoy Gateway v1.10.0 (Gateway API)
 
 ### Storage
-- **CSI NFS driver** — dynamic PVC provisioning from OpenWrt/NFS
-- **NFS subdir provisioner** — legacy workloads
+- **CSI NFS driver** — dynamic PVC provisioning from OpenWrt/NFS (default StorageClass)
 
 ### Security
-- **cert-manager** v1.20.0 — automated TLS certificate lifecycle
+- **cert-manager** v1.21.3 — automated TLS certificate lifecycle
 - **Trivy operator** — continuous vulnerability scanning of workloads
 
 ### Operations
@@ -76,9 +70,6 @@ Two storage provisioners running in parallel:
   one at a time automatically after kernel/package updates
 - **metrics-server** — resource metrics for HPA and `kubectl top`
 - **kubewall** — lightweight Kubernetes dashboard
-
-### Registry
-- Private Docker registry running inside the cluster for local image hosting
 
 ---
 
