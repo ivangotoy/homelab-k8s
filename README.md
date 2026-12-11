@@ -122,9 +122,8 @@ component config, network and admission policies and kubernetes-mcp-server.
 
 ## Automated Node Reboots
 
-kured runs as a DaemonSet on all nodes. When a node requires a reboot,
-a sentinel file is created at
-`/var/lib/kured/reboot-required`. kured detects this, cordons and drains the node,
+kured runs as a DaemonSet on all nodes. When the file
+`/var/lib/kured/reboot-required` exists on a node, kured cordons and drains the node,
 reboots it, and waits for it to rejoin before moving to the next node.
 
 The update playbook does not create this sentinel: it drains, upgrades and
