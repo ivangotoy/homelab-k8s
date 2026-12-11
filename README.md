@@ -64,11 +64,13 @@ All charts are deployed and kept in sync by Argo CD (see [GitOps](#gitops)).
 | cert-manager | cert-manager | cert-manager | v1.21.3 |
 | csi-driver-nfs | kube-system | csi-driver-nfs | 4.13.6 |
 | eg | envoy-gateway-system | gateway-helm | v1.10.0 |
+| eg-crds | envoy-gateway-system | gateway-crds-helm | v1.10.0 |
 | external-secrets | external-secrets | external-secrets | 2.15.0 |
 | kubescape | kubescape | kubescape-operator | 1.42.0 |
 | kubewall | kubewall-system | kubewall | 0.0.23 |
 | kured | kured | kured | 6.1.0 |
 | linkerd-control-plane | linkerd | linkerd-control-plane | 2026.12.1 (edge-26.12.1) |
+| linkerd-crds | linkerd | linkerd-crds | 2026.12.1 (edge-26.12.1) |
 | metallb | metallb-system | metallb | 0.16.2 |
 | metrics-server | kube-system | metrics-server | 3.14.0 |
 | trivy-operator | trivy-system | trivy-operator | 0.38.1 |
