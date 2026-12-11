@@ -107,7 +107,7 @@ plus a plain-manifest "extras" app where a component needs its own config).
 - **Calico network policies** and **admission policies** for Kubernetes CVE mitigations
 
 ### Operations
-- **kured** — watches `/var/run/reboot-required` sentinel, drains and reboots nodes
+- **kured** — watches the `/var/lib/kured/reboot-required` sentinel, drains and reboots nodes
   one at a time automatically after kernel/package updates
 - **metrics-server** — resource metrics for HPA and `kubectl top`
 - **kubewall** — lightweight Kubernetes dashboard
@@ -120,7 +120,7 @@ plus a plain-manifest "extras" app where a component needs its own config).
 
 kured runs as a DaemonSet on all nodes. When a node requires a reboot
 (kernel update, package update), a sentinel file is created at
-`/var/run/reboot-required`. kured detects this, cordons and drains the node,
+`/var/lib/kured/reboot-required`. kured detects this, cordons and drains the node,
 reboots it, and waits for it to rejoin before moving to the next node.
 
 Sentinel creation is handled by custom pacman hooks + needrestart integration
