@@ -60,7 +60,7 @@ All charts are deployed and kept in sync by Argo CD (see [GitOps](#gitops)).
 | Release | Namespace | Chart | Chart version |
 |---|---|---|---|
 | argocd | argocd | argo-cd | 10.20.4 |
-| calico | tigera-operator | tigera-operator | v3.33.1 |
+| calico | tigera-operator | tigera-operator (local copy) | 3.33.1-local.1 |
 | cert-manager | cert-manager | cert-manager | v1.21.3 |
 | csi-driver-nfs | kube-system | csi-driver-nfs | 4.13.6 |
 | eg | envoy-gateway-system | gateway-helm | v1.10.0 |
